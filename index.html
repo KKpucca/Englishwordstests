@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TOEIC 英単語クイズ</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ホーム画面（出題形式の選択 ＋ Day選択） -->
+  <div class="screen active" id="screen-home">
+    <div class="app-title">TOEIC 英単語クイズ</div>
+    <div class="app-sub">WORD QUIZ</div>
+
+    <div class="mode-label">出題形式</div>
+    <div class="mode-select" id="mode-select">
+      <button class="mode-btn active" data-mode="choice" onclick="setMode('choice')">
+        <span class="mode-icon">🔘</span>
+        <span class="mode-name">4択で選ぶ</span>
+        <span class="mode-sub">例文＋意味を4択</span>
+      </button>
+      <button class="mode-btn" data-mode="spell" onclick="setMode('spell')">
+        <span class="mode-icon">⌨️</span>
+        <span class="mode-name">スペル入力</span>
+        <span class="mode-sub">日本語→英単語</span>
+      </button>
+    </div>
+
+    <div class="day-label">出題するDayを選ぶ</div>
+    <div class="day-grid" id="day-grid"></div>
+
+    <!-- 復習（間違えた単語）への導線 -->
+    <button class="review-open-btn" id="review-open-btn" onclick="openReview()">
+      <span class="review-icon">⚠</span>
+      <span class="review-text">
+        <span class="review-name">間違えた単語を復習</span>
+        <span class="review-sub" id="review-count-sub">0語</span>
+      </span>
+      <span class="review-arrow">›</span>
+    </button>
+  </div>
+
+  <!-- クイズ画面 -->
+  <div class="screen" id="screen-quiz">
+    <div class="quiz-top">
+      <button class="back-btn" onclick="goHome()">← やめる</button>
+      <span class="quiz-day" id="quiz-day-label">Day3</span>
+      <span class="progress-text" id="progress-text">1 / 10</span>
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+    </div>
+
+    <div class="q-card" id="q-card"></div>
+    <div class="answer-area" id="answer-area"></div>
+    <div class="feedback" id="feedback"></div>
+
+    <button class="next-btn" id="next-btn" onclick="nextQuestion()" style="display:none">
+      次の問題へ ▶
+    </button>
+  </div>
+
+  <!-- 結果画面 -->
+  <div class="screen" id="screen-result">
+    <div class="result-emoji">🏁</div>
+    <div class="result-title">結果</div>
+
+    <div class="result-score-box">
+      <div class="result-score" id="result-score">0 / 0</div>
+      <div class="result-pct" id="result-pct">0%</div>
+    </div>
+    <div class="result-msg" id="result-msg"></div>
+
+    <div class="wrong-list" id="wrong-list"></div>
+
+    <div class="result-buttons">
+      <button class="result-btn primary" onclick="retryQuiz()">↻ もう一度</button>
+      <button class="result-btn" onclick="goHome()">🏠 ホームへ</button>
+    </div>
+    <button class="result-review-btn" id="result-review-btn" onclick="openReview()">
+      ⚠ 間違えた単語を復習する
+    </button>
+  </div>
+
+  <!-- 復習画面（間違えた単語の一覧 ＋ 復習クイズ開始） -->
+  <div class="screen" id="screen-review">
+    <div class="quiz-top">
+      <button class="back-btn" onclick="goHome()">← ホーム</button>
+      <span class="quiz-day">⚠ 復習</span>
+      <span class="progress-text" id="review-total"></span>
+    </div>
+
+    <div class="review-actions">
+      <button class="review-start-btn" id="review-start-btn" onclick="startReviewQuiz()">
+        ▶ 復習クイズを始める
+      </button>
+      <button class="review-clear-btn" onclick="clearAllWrong()">🗑 全消去</button>
+    </div>
+
+    <div class="review-list" id="review-list"></div>
+  </div>
+
+  <script src="wordData.js"></script>
+  <script src="quiz.js"></script>
+
+</body>
+</html>
